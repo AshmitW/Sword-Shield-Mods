@@ -1,0 +1,53 @@
+@nsobid-A3B75BCD3311385AEED67FBEEB79CBB7BF02F471000000000000000000000000
+
+// 60 fps at normal game speed: select the 16,666,667 ns scheduler period for presentation and updates.
+// Systems that count updates keep their 30 fps pace: battle logic runs every other update, and text,
+// message, input-repeat and idle-variation counters count twice as many updates.
+// Scheduler part ported from seedds/nxnative sword_shield_scheduler.
+@flag offset_shift 0x100
+
+// 000061F0: slot 1: select the 60 Hz period for updates
+// 0000620C: slot 0: select the 60 Hz period for presentation
+// 005DE834: initialize both scheduler periods to 16,666,667 ns
+// 0067F68C: text printer limit: 2n+1 updates when n < 128 (stub at 01900FA4)
+// 0067F6E0: text printer limit: 2n+1 updates when n < 128 (stub at 01900FBC)
+// 0067F7A0: text printer limit: 2n+1 updates when n < 128 (stub at 01900FD4)
+// 007F2F30: battle main update (commands, message waits) enters the 30 Hz gate at 01900F60
+// 0095A45C: MessageView hold (+0x630): twice the updates (stub at 01900FEC)
+// 0095AB74: MessageView cursor blink: every 32 updates instead of 16
+// 0096D4AC: battle view tick: sequences, their tasks and battle cameras enter the 30 Hz gate at 01900F40
+// 0096D754: battle view tick: crowd tension ramp and 0x9a88f0 counters enter the 30 Hz gate at 01900F84
+// 00F21868: input repeat timer: first delay 20 updates, then every 6 (was 10 and 3)
+// 00F21878: input repeat timer: initial countdown 20
+// 01900F40: gate: every other update, otherwise skip to part 2 of the tick (toggle main+0x2984f00, unused end of .bss)
+// 01900F60: gate: every other update, otherwise return 0 (still running) (toggle main+0x2984f01)
+// 01900F84: gate: every other update, otherwise skip to 0096D768 (toggle main+0x2984f02)
+// 01900FA4: stub for 0067F68C
+// 01900FBC: stub for 0067F6E0
+// 01900FD4: stub for 0067F7A0
+// 01900FEC: stub for 0095A45C
+// 0205D64C: model idle variations: per-update rate 30.0 -> 60.0 (only users: the three idle-variation functions)
+
+@enabled
+000061F0 02008052
+0000620C 02008052
+005DE834 69058A52C91FA072
+0067F68C 46064A14
+0067F6E0 37064A14
+0067F7A0 0D064A14
+007F2F30 0C384414
+0095A45C E49A3E14
+0095AB74 1F7D0071
+0096D4AC A54E3E14
+0096D754 0C4E3E14
+00F21868 890280D2C900C0F2
+00F21878 88028052
+01900F40 3084009011027C393102005211023C3971000034E00313AA56B1C117CDB1C117
+01900F60 3084009011067C393102005211063C3971000034F50F1DF8EFC7BB17E0031F2AC0035FD6
+01900F84 30840090110A7C3931020052110A3C397100003460EE4EF9EFB1C117F2B1C117
+01900FA4 688A42391FFD01716800005408791F5308050011B6F9B517
+01900FBC 688A42391FFD01716800005408791F5308050011C5F9B517
+01900FD4 687642391FFD01716800005408791F5308050011EFF9B517
+01900FEC 880640B908791F531B65C117
+0205D64C 00007042
+@stop

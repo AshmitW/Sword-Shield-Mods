@@ -1,0 +1,21 @@
+# Game content and keys must never be committed
+work/
+tools/
+reference/
+*.nso
+*.nca
+*.nsp
+*.xci
+*.keys
+*.gpr
+*.rep/
+main
+main.npdm
+subsdk*
+romfs/
+.claude/settings.local.json
+__pycache__/
+
+# Working notes and local testing tools
+documents/
+scripts/
